@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<h2 class="mb-4">Welcome, {{ user.username }}</h2>
+<a href="{% url 'pending-channel-partners' %}" class="btn btn-warning">Pending Channel Partners</a>
+{% endblock %}
+<!-- Generate Lead Button -->
+<button type="button" class="btn btn-primary mt-4" data-bs-toggle="modal" data-bs-target="#generateLeadModal">
+	Generate Lead
+</button>
+
+<!-- Generate Lead Modal -->
+<div class="modal fade" id="generateLeadModal" tabindex="-1" aria-labelledby="generateLeadModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header bg-primary text-white">
+				<h5 class="modal-title" id="generateLeadModalLabel">Generate Lead</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="generateLeadForm">
+					{% csrf_token %}
+					{{ form.as_p }}
+					<div id="leadFormMsg" class="mt-2"></div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				<button type="submit" form="generateLeadForm" class="btn btn-success">Submit Lead</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+	const form = document.getElementById('generateLeadForm');
+	form.addEventListener('submit', function(e) {
+		e.preventDefault();
+		const formData = new FormData(form);
+		fetch('{% url "admin-channel-partner-create-lead" %}', {
+			method: 'POST',
+			headers: {
+				'X-Requested-With': 'XMLHttpRequest',
+			},
+			body: formData
+		})
+		.then(response => response.json())
+		.then(data => {
+			const msgDiv = document.getElementById('leadFormMsg');
+			if (data.lead_id) {
+				msgDiv.innerHTML = `<div class='alert alert-success'>Lead generated! ID: ${data.lead_id}</div>`;
+				form.reset();
+			} else if (data.error) {
+				msgDiv.innerHTML = `<div class='alert alert-danger'>${data.error}</div>`;
+			}
+		})
+		.catch(() => {
+			document.getElementById('leadFormMsg').innerHTML = `<div class='alert alert-danger'>An error occurred. Please try again.</div>`;
+		});
+	});
+});
+</script>

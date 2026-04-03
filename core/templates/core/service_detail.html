@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ category }}{% if sub %} - {{ sub }}{% endif %} | Sannal Capital Advisory</title>
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+</head>
+<body>
+  {% include 'includes/navbar.html' %}
+
+  <main class="container">
+    <section class="card">
+      <h2>{{ category }}{% if sub %}: {{ sub }}{% endif %}</h2>
+      <p>Placeholder content for the {{ category }}{% if sub %} - {{ sub }}{% endif %} service page.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Sannal Capital Advisory Pvt. Ltd.</footer>
+</body>
+</html>

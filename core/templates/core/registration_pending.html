@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Registration Pending | Sannal Capital Advisory</title>
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+  <style>
+    .pending-container {
+      max-width: 600px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 40px;
+    }
+    .pending-icon {
+      font-size: 80px;
+      color: #f39c12;
+      margin-bottom: 20px;
+    }
+    .pending-title {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .pending-message {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .info-box {
+      background: #f8f9fa;
+      border-left: 4px solid #1d7a85;
+      padding: 20px;
+      text-align: left;
+      margin: 30px 0;
+      border-radius: 4px;
+    }
+    .info-box h3 {
+      margin: 0 0 10px 0;
+      color: #1d7a85;
+      font-size: 18px;
+    }
+    .info-box ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    .info-box li {
+      margin: 8px 0;
+      color: #555;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .btn {
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: #1d7a85;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #156269;
+    }
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+  </style>
+</head>
+<body>
+  {% include 'includes/navbar.html' %}
+
+  <main class="container">
+    <div class="card pending-container">
+      <div class="pending-icon">⏳</div>
+      <h1 class="pending-title">Registration Under Review</h1>
+      <p class="pending-message">
+        Thank you for registering as a <strong>Channel Partner</strong> with Sannal Capital Advisory!
+        Your account has been successfully created and is currently pending approval from our management team.
+      </p>
+
+      <div class="info-box">
+        <h3>What Happens Next?</h3>
+        <ul>
+          <li><strong>Review Process:</strong> Our management team will review your registration details within 1-2 business days.</li>
+          <li><strong>Email Notification:</strong> You will receive an email notification once your account is approved.</li>
+          <li><strong>Account Activation:</strong> After approval, you can log in and start managing leads and earning commissions.</li>
+          <li><strong>Support:</strong> If you have any questions, feel free to contact our support team.</li>
+        </ul>
+      </div>
+
+      <div style="background: #fff3cd; padding: 15px; border-radius: 6px; margin: 20px 0;">
+        <p style="margin: 0; color: #856404;">
+          <strong>⚠️ Important:</strong> You will not be able to log in until your account is approved. 
+          Please check your email for updates.
+        </p>
+      </div>
+
+      <div class="action-buttons">
+        <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+        <a href="{% url 'login' %}" class="btn btn-secondary">Go to Login</a>
+      </div>
+
+      <p style="margin-top: 30px; color: #888; font-size: 14px;">
+        Need help? Contact us at <a href="mailto:support@sannalcapital.com" style="color: #1d7a85;">support@sannalcapital.com</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">© 2026 Sannal Capital Advisory Pvt. Ltd.</footer>
+</body>
+</html>

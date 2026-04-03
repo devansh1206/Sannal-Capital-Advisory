@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Register | Sannal Capital Advisory</title>
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+</head>
+<body>
+  {% include 'includes/navbar.html' %}
+
+  <main class="container">
+    <section class="card" style="max-width: 600px; margin: 40px auto;">
+      <h2>Create Account</h2>
+      <p style="color: #666; margin-bottom: 20px;">Join us to manage your financial services</p>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="form-messages {% if message.tags %}{{ message.tags }}{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" class="form-grid" novalidate>
+        {% csrf_token %}
+        
+        <!-- User Type Selection -->
+        <div style="grid-column: 1 / -1; margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #333;">
+            I am registering as:
+          </label>
+          <div style="display: flex; gap: 20px;">
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="radio" name="user_type" value="CUSTOMER" checked onchange="togglePartnerFields()" style="margin-right: 8px;">
+              <span>Customer</span>
+            </label>
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="radio" name="user_type" value="CHANNEL_PARTNER" onchange="togglePartnerFields()" style="margin-right: 8px;">
+              <span>Channel Partner / Agent</span>
+            </label>
+            <label style="display: flex; align-items: center; cursor: pointer;">
+              <input type="radio" name="user_type" value="BUSINESS_PARTNER" onchange="togglePartnerFields()" style="margin-right: 8px;">
+              <span>Business Partner</span>
+            </label>
+          </div>
+          <small style="color: #666; display: block; margin-top: 5px;">
+            Channel Partners need approval from management before account activation. Business Partners can log in immediately after registration.
+          </small>
+        </div>
+
+        <input type="email" name="email" placeholder="Email *" required>
+        <input type="text" name="username" placeholder="Username (min 3 chars) *" required>
+        <input type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]{10,15}">
+        <input type="text" name="city" placeholder="City">
+        
+        <!-- Channel Partner specific fields -->
+        <div id="channel-partner-fields" style="display: none; grid-column: 1 / -1;">
+          <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #333;">Channel Partner Details</h3>
+            <div class="form-grid">
+              <input type="text" name="company_name" id="company_name" placeholder="Company Name *" style="grid-column: 1 / -1;">
+              <input type="text" name="pan_number" placeholder="PAN Number (Optional)" maxlength="10" style="text-transform: uppercase;">
+            </div>
+            <div style="margin-top: 15px; text-align: left;">
+              <label style="display: flex; align-items: center;">
+                <input type="checkbox" name="agree_terms" id="agree_terms" required style="margin-right: 8px;">
+                <span>I agree to the <a href="{% static 'core/pdf/Sannal_Channel_Partner_Agreement.pdf' %}" target="_blank" style="color: #1d7a85; text-decoration: underline;">terms and conditions</a> for Channel Partners.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <!-- Business Partner specific fields -->
+        <div id="business-partner-fields" style="display: none; grid-column: 1 / -1;">
+          <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin: 0 0 15px 0; font-size: 16px; color: #333;">Business Partner Details</h3>
+            <div class="form-grid">
+              <select name="business_role" id="business_role" style="grid-column: 1 / -1;">
+                <option value="">Select Role *</option>
+                <option value="CEO">Chief Executive Officer</option>
+                <option value="COO">Chief Operating Officer</option>
+                <option value="CFO">Chief Financial Officer</option>
+                <option value="CTO">Chief Technology Officer</option>
+                <option value="CMO">Chief Marketing Officer</option>
+                <option value="SALES_HEAD">Sales Head</option>
+                <option value="OPERATIONS_HEAD">Operations Head</option>
+                <option value="HR_HEAD">HR Head</option>
+                <option value="MANAGER">Manager</option>
+                <option value="EXECUTIVE">Executive</option>
+                <option value="ADMIN">Administrator</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <input type="password" name="password" placeholder="Password (min 6 chars) *" required>
+        <input type="password" name="password2" placeholder="Confirm Password *" required>
+
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+
+      <p style="text-align: center; margin-top: 20px;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #1d7a85; font-weight: 600;">Sign In</a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    function togglePartnerFields() {
+      const channelPartnerRadio = document.querySelector('input[name="user_type"][value="CHANNEL_PARTNER"]');
+      const businessPartnerRadio = document.querySelector('input[name="user_type"][value="BUSINESS_PARTNER"]');
+      const channelPartnerFields = document.getElementById('channel-partner-fields');
+      const businessPartnerFields = document.getElementById('business-partner-fields');
+      const companyNameField = document.getElementById('company_name');
+      const businessRoleField = document.getElementById('business_role');
+      
+      if (channelPartnerRadio.checked) {
+        channelPartnerFields.style.display = 'block';
+        businessPartnerFields.style.display = 'none';
+        companyNameField.required = true;
+        businessRoleField.required = false;
+      } else if (businessPartnerRadio.checked) {
+        channelPartnerFields.style.display = 'none';
+        businessPartnerFields.style.display = 'block';
+        companyNameField.required = false;
+        businessRoleField.required = true;
+      } else {
+        channelPartnerFields.style.display = 'none';
+        businessPartnerFields.style.display = 'none';
+        companyNameField.required = false;
+        businessRoleField.required = false;
+      }
+    }
+    // Initialize on page load
+    togglePartnerFields();
+  </script>
+
+  <footer class="site-footer">© 2026 Sannal Capital Advisory Pvt. Ltd.</footer>
+</body>
+</html>

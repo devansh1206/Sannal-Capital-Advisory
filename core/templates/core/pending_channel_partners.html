@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h2 class="card-title mb-3">Pending Channel Partners</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Email</th>
+            <th>Company</th>
+            <th>PAN</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for profile in pending %}
+          <tr>
+            <td>{{ profile.user.email }}</td>
+            <td>{{ profile.company_name }}</td>
+            <td>{{ profile.pan_number }}</td>
+            <td><a href="{% url 'channel-partner-detail' profile.id %}" class="btn btn-info btn-sm">View</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center">No pending registrations.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

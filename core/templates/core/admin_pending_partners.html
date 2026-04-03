@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<h2>Pending Channel Partner Registrations</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Company</th>
+      <th>PAN</th>
+      <th>Status</th>
+      <th>Approve</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for profile in pending_channel_partners %}
+    <tr>
+      <td>{{ profile.user.email }}</td>
+      <td>{{ profile.company_name }}</td>
+      <td>{{ profile.pan_number }}</td>
+      <td>{{ profile.get_approval_status_display }}</td>
+      <td>
+        <form method="post" action="{% url 'approve-channel-partner' profile.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success">Approve</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No pending registrations.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Pending Business Partner Registrations</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Status</th>
+      <th>Approve</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for profile in pending_business_partners %}
+    <tr>
+      <td>{{ profile.user.email }}</td>
+      <td>{{ profile.department }}</td>
+      <td>{% if not profile.user.is_active %}Pending{% else %}Active{% endif %}</td>
+      <td>
+        <form method="post" action="{% url 'approve-business-partner' profile.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success">Approve</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No pending registrations.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

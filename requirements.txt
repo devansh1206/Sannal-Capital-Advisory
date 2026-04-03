@@ -1,0 +1,13 @@
+asgiref==3.11.0
+Django==6.0
+gunicorn==23.0.0
+packaging==25.0
+python-dotenv==1.2.1
+sqlparse==0.5.5
+tzdata==2024.1
+psycopg2==2.9.11
+protobuf==4.24.0
+cloud-sql-python-connector==1.4.3
+PyYAML==6.0.1
+Pillow==10.1.0
+whitenoise==6.6.0

@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Welcome to the Home Page</h2>
+{% if user.is_authenticated and (user.is_superuser or user.user_type == 'BUSINESS_PARTNER') %}
+  <a href="{% url 'pending-channel-partners' %}" class="btn btn-warning">Pending Channel Partners</a>
+{% endif %}
+<!-- ...existing home content... -->
+{% endblock %}

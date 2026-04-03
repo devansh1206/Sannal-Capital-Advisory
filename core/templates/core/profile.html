@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% block content %}
+  {% if user.is_authenticated %}
+    {% include 'includes/dashboard_navbar.html' %}
+  {% else %}
+    {% include 'includes/navbar.html' %}
+  {% endif %}
+
+  <main class="container">
+    <section class="card" style="max-width: 600px; margin: 40px auto;">
+      <h2>My Profile</h2>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="form-messages {% if message.tags %}{{ message.tags }}{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data" class="form-grid" novalidate>
+        {% csrf_token %}
+        
+        <label style="grid-column: 1/-1; font-weight: 600;">Email (cannot change)</label>
+        <input type="email" value="{{ user.email }}" disabled style="grid-column: 1/-1;">
+
+        <input type="text" name="first_name" placeholder="First Name" value="{{ user.first_name }}">
+        <input type="text" name="last_name" placeholder="Last Name" value="{{ user.last_name }}">
+        
+        <input type="tel" name="phone" placeholder="Phone Number" value="{{ user.phone }}" pattern="[0-9]{10,15}">
+        <input type="text" name="city" placeholder="City" value="{{ user.city }}">
+
+        <div style="grid-column: 1/-1;">
+          <label for="profile_picture" style="font-weight: 600;">Profile Picture</label>
+          {% if user.profile_picture %}
+            <div style="margin: 10px 0;">
+              <img src="{{ user.profile_picture.url }}" alt="Profile" style="width: 100px; height: 100px; border-radius: 8px; object-fit: cover;">
+            </div>
+          {% endif %}
+          <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+        </div>
+
+        <button type="submit" class="btn-primary" style="grid-column: 1/-1;">Save Changes</button>
+      </form>
+
+      <hr style="margin-top: 30px; border: none; border-top: 1px solid #e0e0e0;">
+      
+      <div style="margin-top: 20px;">
+        <a href="{% url 'logout' %}" style="color: #dc3545; text-decoration: none; font-weight: 600;">Logout</a>
+      </div>
+    </section>
+  </main>
+{% endblock %}

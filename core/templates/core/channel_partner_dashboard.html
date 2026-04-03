@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<section class="hero-slideshow" style="background: linear-gradient(135deg, #0B3C5D 0%, #1D7A85 100%); padding: 32px 0 16px 0; text-align: center; color: #fff; margin-bottom: 0;">
+  <div class="slide-content" style="max-width: 600px; margin: 0 auto;">
+    <h1 style="font-size: 40px; font-weight: 700; margin-bottom: 12px;">Welcome, {{ user.username }}</h1>
+    <p style="font-size: 18px; margin-bottom: 18px;">Track your leads and conversions here.</p>
+  </div>
+</section>
+<div>
+  <p><strong>Total Leads Generated:</strong> {{ total_leads }}</p>
+  <p><strong>Total Conversions:</strong> {{ total_conversions }}</p>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Lead ID</th>
+      <th>Customer Name</th>
+      <th>Mobile</th>
+      <th>City</th>
+      <th>Status</th>
+      <th>Created</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for lead in leads %}
+    <tr>
+      <td>{{ lead.lead_id }}</td>
+      <td>{{ lead.full_name }}</td>
+      <td>{{ lead.mobile }}</td>
+      <td>{{ lead.city }}</td>
+      <td>{% if lead.converted %}Converted{% else %}In Progress{% endif %}</td>
+      <td>{{ lead.created_at|date:'Y-m-d H:i' }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No leads found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

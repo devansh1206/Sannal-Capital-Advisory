@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<section class="hero-slideshow" style="background: linear-gradient(135deg, #0B3C5D 0%, #1D7A85 100%); padding: 32px 0 16px 0; text-align: center; color: #fff; margin-bottom: 0;">
+  <div class="slide-content" style="max-width: 600px; margin: 0 auto;">
+    <h1 style="font-size: 40px; font-weight: 700; margin-bottom: 12px;">Welcome, {{ user.username }}</h1>
+    <p style="font-size: 18px; margin-bottom: 18px;">Manage your business partner actions and approvals here.</p>
+  </div>
+</section>
+<!-- Performance Cards Section -->
+<div class="d-flex justify-content-center" style="margin-top: 24px;">
+  <div class="row g-4" style="max-width: 900px; width: 100%;">
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm" style="background: linear-gradient(135deg, #1D7A85 0%, #F4B41A 100%); color: #fff;">
+        <div class="card-body">
+          <h6 class="card-title" style="font-weight: 700;">Leads Generated</h6>
+          <div style="font-size: 2rem; font-weight: 700;">{{ total_leads|default:0 }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm" style="background: linear-gradient(135deg, #F4B41A 0%, #0B3C5D 100%); color: #fff;">
+        <div class="card-body">
+          <h6 class="card-title" style="font-weight: 700;">Leads Converted</h6>
+          <div style="font-size: 2rem; font-weight: 700;">{{ total_conversions|default:0 }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm" style="background: linear-gradient(135deg, #0B3C5D 0%, #1D7A85 100%); color: #fff;">
+        <div class="card-body">
+          <h6 class="card-title" style="font-weight: 700;">Amount Sanctioned</h6>
+          <div style="font-size: 2rem; font-weight: 700;">₹{{ total_sanctioned|floatformat:2|default:"0.00" }}</div>
+        </div>
+      </div>
+    </div>
+    <!-- Add more cards for other metrics as needed -->
+  </div>
+</div>
+{% endblock %}

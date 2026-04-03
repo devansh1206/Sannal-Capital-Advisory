@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Channel Partner Details</h2>
+<ul>
+  <li><strong>Email:</strong> {{ profile.user.email }}</li>
+  <li><strong>Company:</strong> {{ profile.company_name }}</li>
+  <li><strong>PAN:</strong> {{ profile.pan_number }}</li>
+  <li><strong>Status:</strong> {{ profile.get_approval_status_display }}</li>
+  <li><strong>Agent Code:</strong> {{ profile.agent_code }}</li>
+  <li><strong>Joined:</strong> {{ profile.joined_date }}</li>
+</ul>
+{% if profile.approval_status == 'PENDING' %}
+<form method="post" action="{% url 'confirm-channel-partner' profile.id %}">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-success">Confirm Account</button>
+</form>
+{% endif %}
+<a href="{% url 'pending-channel-partners' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

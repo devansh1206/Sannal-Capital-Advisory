@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %}
+{% block content %}
+{% include 'includes/dashboard_navbar.html' %}
+<section class="hero-slideshow" style="background: linear-gradient(135deg, #0B3C5D 0%, #1D7A85 100%); padding: 32px 0 16px 0; text-align: center; color: #fff; margin-bottom: 0;">
+  <div class="slide-content" style="max-width: 600px; margin: 0 auto;">
+    <h1 style="font-size: 40px; font-weight: 700; margin-bottom: 12px;">Welcome, {{ user.username }}</h1>
+    <p style="font-size: 18px; margin-bottom: 18px;">Manage all your admin actions and partner approvals in one place.</p>
+  </div>
+</section>
+<div class="row g-3" style="width: 100%; margin: 0;">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">Add Business Partner</h5>
+        <a href="{% url 'register' %}?type=BUSINESS_PARTNER" class="btn btn-primary mt-2">Add</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">Add Channel Partner</h5>
+        <a href="{% url 'register' %}?type=CHANNEL_PARTNER" class="btn btn-primary mt-2">Add</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">Approve Channel Partners</h5>
+        <a href="{% url 'pending-channel-partners' %}" class="btn btn-warning mt-2">Review</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">Add Customer</h5>
+        <a href="{% url 'register' %}?type=CUSTOMER" class="btn btn-primary mt-2">Add</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column justify-content-between">
+        <h5 class="card-title">Approve Business Partners</h5>
+        <a href="{% url 'admin-pending-partners' %}" class="btn btn-warning mt-2">Review</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

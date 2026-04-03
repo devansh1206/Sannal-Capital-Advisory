@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EMI Calculator | Sannal Capital Advisory</title>
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+</head>
+<body>
+  {% include 'includes/navbar.html' %}
+
+  <main class="container">
+    <section class="card">
+      <h2>EMI Calculator</h2>
+      <p>Calculate your monthly EMI, total interest, and total payment.</p>
+
+      <form id="emiForm" class="form-grid" novalidate>
+        <label style="grid-column:1/-1; font-weight:600;">Loan Amount</label>
+        <input id="amount" type="number" placeholder="Loan Amount (e.g., 500000)" min="10000" step="1000" required>
+        <div style="grid-column:1/-1; display:flex; align-items:center; gap:12px;">
+          <input id="amountRange" type="range" min="10000" max="10000000" step="1000" style="flex:1;">
+          <span id="amountValue" style="min-width:140px; text-align:right; font-variant-numeric: tabular-nums;">-</span>
+        </div>
+
+        <label style="grid-column:1/-1; font-weight:600;">Annual Interest Rate (%)</label>
+        <input id="rate" type="number" placeholder="Annual Interest % (e.g., 10.5)" step="0.01" min="0.01" max="60" required>
+        <div style="grid-column:1/-1; display:flex; align-items:center; gap:12px;">
+          <input id="rateRange" type="range" min="1" max="50" step="0.05" style="flex:1;">
+          <span id="rateValue" style="min-width:140px; text-align:right; font-variant-numeric: tabular-nums;">-</span>
+        </div>
+
+        <div style="display:flex; gap:10px; grid-column:1/-1; align-items:center;">
+          <input id="tenure" type="number" placeholder="Tenure" min="1" required style="flex:1;">
+          <select id="tenureUnit" style="flex:1;">
+            <option value="years" selected>Years</option>
+            <option value="months">Months</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1; display:flex; align-items:center; gap:12px;">
+          <input id="tenureRange" type="range" min="1" max="30" step="1" style="flex:1;">
+          <span id="tenureValue" style="min-width:140px; text-align:right; font-variant-numeric: tabular-nums;">-</span>
+        </div>
+
+        <div style="grid-column:1/-1; display:flex; gap:16px; align-items:center; margin-top:6px;">
+          <label for="interestType" style="font-weight:600;">Interest Type</label>
+          <select id="interestType" style="padding:8px; border:1px solid #CBD2D9; border-radius:6px;">
+            <option value="compound" selected>Reducing Balance (Compound)</option>
+            <option value="simple">Flat (Simple Interest)</option>
+          </select>
+        </div>
+
+        <div id="emi-messages" class="form-messages"></div>
+        <button type="submit" class="btn-primary">Calculate EMI</button>
+      </form>
+
+      <div id="emiResults" style="margin-top:18px; display:none;">
+        <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div>
+            <strong>Monthly EMI</strong>
+            <div id="emiValue">-</div>
+          </div>
+          <div>
+            <strong>Total Interest</strong>
+            <div id="totalInterest">-</div>
+          </div>
+          <div>
+            <strong>Total Payment</strong>
+            <div id="totalPayment">-</div>
+          </div>
+        </div>
+
+        <details style="margin-top:16px;">
+          <summary>Show amortization schedule</summary>
+          <div style="overflow:auto; margin-top:10px;">
+            <table id="amortTable" style="width:100%; border-collapse:collapse; font-size:14px;">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Month</th>
+                  <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">Opening</th>
+                  <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">Interest</th>
+                  <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">Principal</th>
+                  <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">EMI</th>
+                  <th style="text-align:right; padding:8px; border-bottom:1px solid #eee;">Closing</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 Sannal Capital Advisory Pvt. Ltd.</footer>
+  <script src="{% static 'core/js/emi.js' %}?v=3"></script>
+</body>
+</html>
